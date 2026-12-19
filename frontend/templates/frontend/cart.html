@@ -1,0 +1,34 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}My Cart | ShopZone{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Shopping Cart</h1>
+    <p>Review your selected products</p>
+</section>
+
+<section class="cart-section">
+    <div class="cart-container">
+        <div id="cart-items">
+            Loading cart...
+        </div>
+
+        <div class="cart-total" id="cart-summary">
+            <h2>Total: $<span id="cart-total">0.00</span></h2>
+            <a href="{% url 'checkout' %}" class="checkout-btn">
+                Proceed to Checkout
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock content %}
+
+
+{% block js %}
+    {{ block.super }}
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/product_fetch.js' %}"></script>
+{% endblock js %}

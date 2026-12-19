@@ -1,0 +1,28 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}Products | ShopZone{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>Our Products</h1>
+    <p>Explore our latest collection</p>
+</section>
+
+<section class="products-section">
+
+    <div class="product-container" id="product-container">
+        
+        <div id="loading-message">Loading...</div>
+        <div id="error-message"></div>
+
+    </div>
+    <button id="load-more">Load More</button>
+</section>
+
+
+{% endblock %}
+{% block js %}
+    {{ block.super }}
+    <script src="{% static 'js/product_fetch.js' %}"></script>
+{% endblock js %}

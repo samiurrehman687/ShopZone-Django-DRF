@@ -1,0 +1,25 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}About Us | ShopZone{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>About Us</h1>
+    <p>Get to know more about ShopZone</p>
+    <p id="loading">Loading...</p>
+    <p id="error-message"></p>
+    
+</section>
+
+<section class="about-section" id='about-section'>
+
+    
+</section>
+
+
+{% endblock %}
+{% block js %}
+    {{ block.super }}
+    <script src="{% static 'js/about.js' %}"></script>
+{% endblock js %}

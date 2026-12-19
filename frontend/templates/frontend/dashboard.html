@@ -1,0 +1,139 @@
+
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}Customer Dashboard | ShopZone{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <h1>My Dashboard</h1>
+    <p>Manage your profile and view your orders</p>
+</section>
+
+<div class="dashboard-container">
+
+    <!-- Profile Section -->
+    <section class="dashboard-card">
+
+        <div class="dashboard-heading">
+            <h2>My Profile</h2>
+
+            <div class="btn-group">
+                <button type="button" class="edit-btn" id="editProfileBtn">
+                    Edit Profile
+                </button>
+
+                <button id="logoutBton" class="logout-button" type="button">
+                    Logout
+                </button>
+            </div>
+        </div>
+
+        <div class="profile-details">
+
+            <div class="profile-item">
+                <label>Username</label>
+                <p id="username">Loading...</p>
+            </div>
+
+            <div class="profile-item">
+                <label>First Name</label>
+                <p id="first-name">Loading...</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Last Name</label>
+                <p id="last-name">Loading...</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Email Address</label>
+                <p id="email">Loading...</p>
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- Orders Section -->
+    <section class="dashboard-card">
+
+        <div class="dashboard-heading">
+            <h2>My Orders</h2>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="orders-table">
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orders-container">
+                    <tr>
+                        <td colspan="4">Loading orders...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+        <!-- Edit Profile Modal -->
+        <div class="modal-overlay" id="editProfileModal" aria-hidden="true">
+            <div class="modal-box" role="dialog" aria-labelledby="editProfileTitle">
+
+                <div class="modal-header">
+                    <h2 id="editProfileTitle">Edit Profile</h2>
+                    <button type="button" class="modal-close" id="closeProfileModal" aria-label="Close">&times;</button>
+                </div>
+
+                <form id="editProfileForm" novalidate>
+
+                    <div class="form-group">
+                        <label for="edit-username">Username</label>
+                        <input type="text" id="edit-username" name="username" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="edit-first-name">First Name</label>
+                            <input type="text" id="edit-first-name" name="first_name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="edit-last-name">Last Name</label>
+                            <input type="text" id="edit-last-name" name="last_name">
+                        </div>
+                    </div>
+
+                    <p class="form-message" id="editProfileMessage"></p>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" id="cancelProfileBtn">Cancel</button>
+                        <button type="submit" class="btn-save" id="saveProfileBtn">Save Changes</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+{% block js %}
+    {{ block.super}}
+    <script src="{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/edit_profile.js' %}"></script>
+{% endblock js %}

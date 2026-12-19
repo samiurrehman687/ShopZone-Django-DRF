@@ -1,0 +1,107 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block content %}
+
+<div class="checkout-container">
+
+    <h1>Checkout</h1>
+    <p class="checkout-subtitle">Complete your order details</p>
+
+    <div class="checkout-wrapper">
+
+        <!-- Delivery Information -->
+        <div class="checkout-form-section">
+
+            <h2>Delivery Information</h2>
+
+            <form id="checkout-form">
+
+                <div class="form-group">
+                    <label for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone_no">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone_no"
+                        name="phone_no"
+                        placeholder="03XXXXXXXXX"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea
+                        id="address"
+                        name="address"
+                        rows="4"
+                        placeholder="Enter your complete delivery address"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" id="place-order-btn">
+                    Place Order
+                </button>
+
+                <p id="checkout-message"></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+
+            <h2>Order Summary</h2>
+
+            <div id="checkout-items">
+
+                <!-- Cart items will load here through JavaScript -->
+
+            </div>
+
+            <div class="summary-total">
+
+                <span>Total Amount</span>
+
+                <strong id="checkout-total">
+                    Rs. 0.00
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+    {{ block.super }}
+    <script src= "{% static 'js/auth.js' %}"></script>
+    <script src="{% static 'js/checkout.js' %}"></script>
+{% endblock js %}

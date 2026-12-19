@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}My Shop{% endblock %}</title>
+    
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon_1.png' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    
+    <nav class="navbar">
+
+        <a href="/" class="logo">Shop<span>Zone</span></a>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}"
+            class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="{% url 'f_product' %}"
+            class="{% if request.resolver_match.url_name == 'f_product' %}active{% endif %}">
+                Products
+            </a>
+
+            <a href="{% url 'about' %}"
+            class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">
+                About
+            </a>
+
+            <a href="{% url 'contact' %}"
+            class="{% if request.resolver_match.url_name == 'contact' %}active{% endif %}">
+                Contact
+            </a>
+
+            <a href="{% url 'f_login' %}"
+            id="login-link"
+            class="{% if request.resolver_match.url_name == 'f_login' %}active{% endif %}">
+                Login
+            </a>
+
+            <a href="{% url 'dashboard' %}"
+            id="dashboard-link"
+            class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+            style="display: none;">
+                Dashboard
+            </a>
+
+        </div>
+
+        <a href="{% url 'cart' %}"
+        class="cart-btn {% if request.resolver_match.url_name == 'cart' %}active{% endif %}">
+        <span id="cart-count" class="cart-count">0</span> 
+        {% comment %} span for count {% endcomment %}
+            🛒 Cart
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+    </nav>
+
+
+    <!-- Page Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>ShopZone</h3>
+            <p>Your trusted destination for quality products at the best prices.</p>
+
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/product/">Products</a>
+                <a href="/about/">About Us</a>
+                <a href="/contact/">Contact</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 ShopZone. All Rights Reserved.</p>
+                <p>Designed with care for a better shopping experience.</p>
+            </div>
+        </div>
+    </footer>
+    {% block js %}
+    <script>
+        const BASE_URL = "{{ FRONTEND_URL|escapejs }}/";
+    </script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/cart_count.js' %}"></script>
+    <script src="{% static 'js/navbar.js' %}"></script>
+    {% endblock js %}
+</body>
+</html>
