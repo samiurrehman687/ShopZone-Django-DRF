@@ -40,7 +40,13 @@ if (registerForm) {
             const data = await response.json();
 
             if (!response.ok) {
-                registermessage.textContent = JSON.stringify(data);
+                registermessage.textContent =
+                    data.username?.[0] ||
+                    data.email?.[0] ||
+                    data.password?.[0] ||
+                    data.message ||
+                    'Registration failed. Please check your information.';
+
                 registermessage.style.color = 'red';
                 return;
             }

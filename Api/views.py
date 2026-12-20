@@ -82,7 +82,7 @@ class RegisterUser(APIView):
 
         domain = get_current_site(request).domain
         activation_link = f"http://{domain}/api/activate/{uid}/{token}/"
-        print("ACTIVATION LINK:", activation_link)
+
 
         send_mail(
             subject='Activate Your Account',

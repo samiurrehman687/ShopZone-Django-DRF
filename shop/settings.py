@@ -279,3 +279,12 @@ LOGGING = {
         },
     },
 }
+
+
+
+# --------------------------------------------------
+# BREVO EMAIL CONFIGURATION
+# --------------------------------------------------
+
+BREVO_API_KEY = config('BREVO_API_KEY')
+BREVO_SENDER_EMAIL = config('BREVO_SENDER_EMAIL')
