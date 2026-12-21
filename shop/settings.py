@@ -288,3 +288,13 @@ LOGGING = {
 
 BREVO_API_KEY = config('BREVO_API_KEY')
 BREVO_SENDER_EMAIL = config('BREVO_SENDER_EMAIL')
+
+
+#************************************************
+#           Disabel Broswerable api
+#************************************************
+REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': (
+        'rest_framework.renderers.JSONRenderer',
+    )
+}
